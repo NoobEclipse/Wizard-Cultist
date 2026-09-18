@@ -7,22 +7,27 @@ public class Bullet : MonoBehaviour
 
     private void Start()
     {
-        // Automatically destroy bullet after set time to clean up scene
+        // Safety cleanup after set lifetime
         Destroy(gameObject, lifetime);
     }
 
     private void Update()
     {
-        // Move forward along the direction the bullet is facing
         transform.Translate(Vector3.right * speed * Time.deltaTime);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Ignore collision with the player
-        if (other.CompareTag("Player")) return;
+        // Ignore collisions with Player or other Bullets
+        if (other.CompareTag("Player") || other.gameObject.layer == LayerMask.NameToLayer("Bullet"))
+        {
+            return;
+        }
 
-        // Destroy bullet on hit with anything else
-        Destroy(gameObject);
+        // Destroy bullet if it hits an Obstacle/Wall
+        if (other.gameObject.layer == LayerMask.NameToLayer("Obstacles") || other.CompareTag("Wall"))
+        {
+            Destroy(gameObject);
+        }
     }
 }
