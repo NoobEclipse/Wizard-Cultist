@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Bullet
   - Wall
+  - Enemy
   layers:
   - Default
   - TransparentFX
@@ -42,6 +43,9 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Items
+    uniqueID: 2542624017
     locked: 0
   m_RenderingLayers:
   - Default
