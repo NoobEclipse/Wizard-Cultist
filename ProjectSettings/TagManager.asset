@@ -44,6 +44,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Walls
+    uniqueID: 441112221
+    locked: 0
   - name: Items
     uniqueID: 2542624017
     locked: 0
