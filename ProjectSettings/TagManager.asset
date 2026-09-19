@@ -47,5 +47,8 @@ TagManager:
   - name: Items
     uniqueID: 2542624017
     locked: 0
+  - name: Bullet
+    uniqueID: 3956866613
+    locked: 0
   m_RenderingLayers:
   - Default

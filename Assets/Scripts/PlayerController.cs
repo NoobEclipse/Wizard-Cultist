@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float spreadAngle = 15f; // Angle for shotgun bullets
 
     private Rigidbody2D rb;
+    private Animator animator;
     private Vector2 moveInput;
     private Vector2 fireInput;
     private float nextFireTime;
@@ -28,6 +29,7 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
     }
 
     public void OnMove(InputValue value) => moveInput = value.Get<Vector2>();
@@ -40,6 +42,13 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        // Update walk animation parameter
+        if (animator != null)
+        {
+            bool isMoving = moveInput.sqrMagnitude > 0.01f;
+            animator.SetBool("IsMoving", isMoving);
+        }
+
         HandlePowerUpTimers();
 
         if (fireInput != Vector2.zero && Time.time >= nextFireTime)
