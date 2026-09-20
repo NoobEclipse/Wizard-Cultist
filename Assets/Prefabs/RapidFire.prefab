@@ -145,7 +145,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerUp
   type: 0
   pickupBurstPrefab: {fileID: 6389600833883283456, guid: 7211c8f03e8a7ff45aac20affe509d27, type: 3}
-  duration: 5
+  duration: 8
   lifetime: 8
 --- !u!114 &994196016869824810
 MonoBehaviour:
