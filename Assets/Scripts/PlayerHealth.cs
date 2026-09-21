@@ -18,6 +18,12 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
         if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+
+        // Sync heart UI display as soon as the game starts
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.UpdateHealthUI(currentHealth);
+        }
     }
 
     private void Update()
@@ -48,6 +54,12 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth -= damage;
         Debug.Log($"Player took damage! Remaining Health: {currentHealth}");
+
+        // Notify ScoreManager to update the heart icons on hit
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.UpdateHealthUI(currentHealth);
+        }
 
         if (currentHealth <= 0)
         {

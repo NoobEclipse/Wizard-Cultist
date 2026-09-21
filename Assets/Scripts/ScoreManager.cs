@@ -1,49 +1,77 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class ScoreManager : MonoBehaviour
 {
+    // Singleton Instance so Enemy.cs can call ScoreManager.Instance
     public static ScoreManager Instance { get; private set; }
 
+    [Header("Score UI")]
     [SerializeField] private TextMeshProUGUI scoreText;
-    [SerializeField] private TextMeshProUGUI healthText;
-    [SerializeField] private PlayerHealth playerHealth;
+
+    [Header("Health UI (Hearts)")]
+    [SerializeField] private Image[] heartImages;
+    [SerializeField] private Sprite fullHeartSprite;
+    [SerializeField] private Sprite emptyHeartSprite;
 
     private int currentScore = 0;
 
     private void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        // Enforce Singleton pattern
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
     }
 
     private void Start()
     {
-        if (playerHealth == null) playerHealth = FindFirstObjectByType<PlayerHealth>();
-        UpdateScoreUI();
+        UpdateScoreDisplay();
     }
 
-    private void Update()
+    // Called by enemies or game managers to add points
+    public void AddScore(int points)
     {
-        UpdateHealthUI();
+        currentScore += points;
+        UpdateScoreDisplay();
     }
 
-    public void AddScore(int amount)
+    private void UpdateScoreDisplay()
     {
-        currentScore += amount;
-        UpdateScoreUI();
-    }
-
-    private void UpdateScoreUI()
-    {
-        if (scoreText != null) scoreText.text = $"Score: {currentScore}";
-    }
-
-    private void UpdateHealthUI()
-    {
-        if (healthText != null && playerHealth != null)
+        if (scoreText != null)
         {
-            healthText.text = $"Lives: {playerHealth.GetCurrentHealth()}";
+            // Displays score formatted with 6 padded zeros (e.g., 000150)
+            scoreText.text = $"SCORE: {currentScore:D6}";
+        }
+    }
+
+    // Call this whenever the player takes damage or heals
+    public void UpdateHealthUI(int currentHealth)
+    {
+        if (heartImages == null || heartImages.Length == 0) return;
+
+        for (int i = 0; i < heartImages.Length; i++)
+        {
+            if (i < currentHealth)
+            {
+                heartImages[i].enabled = true;
+                if (fullHeartSprite != null) heartImages[i].sprite = fullHeartSprite;
+            }
+            else
+            {
+                if (emptyHeartSprite != null)
+                {
+                    heartImages[i].sprite = emptyHeartSprite;
+                }
+                else
+                {
+                    heartImages[i].enabled = false;
+                }
+            }
         }
     }
 }
