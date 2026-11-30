@@ -1,0 +1,1 @@
+This is a project i call Wizard Cultists, A fast-paced 2D top-down arcade survival shooter inspired by Journey of the Prairie King, featuring 360-degree cursor combat, timed weapon modifiers, bounds-aware wave spawning, and decoupled UI feedback systems.
